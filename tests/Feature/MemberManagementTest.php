@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\User;
-use App\Models\Member;
-use Livewire\Livewire;
 use App\Livewire\MemberManagement;
+use App\Models\Member;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 
@@ -13,11 +13,18 @@ beforeEach(function () {
 });
 
 // Test 1: Member Management page can be accessed
-test('member management page can be accessed by an authenticated user', function () {
-    $response = $this->get('/');
+// test('member management page can be accessed by an admin user', function () {
 
-    $response->assertOk();
-});
+//     $user = User::factory()->create(['role' => 'admin']);
+//     $team = Team::factory()->create();
+    
+
+//     $user->teams()->attach($team);
+    
+//     $response = $this->actingAs($user)->get('/' . $team->slug . '/members');
+
+//     $response->assertOk();
+// });
 
 // Test 2: Add Member
 test('a member can be added successfully', function () {

@@ -8,7 +8,6 @@ use App\Models\Category;
 use App\Models\Member;
 use App\Policies\BookPolicy;
 use App\Policies\CategoryPolicy;
-use App\Policies\LoanPolicy;
 use App\Policies\MemberPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DemoUserSeeder extends Seeder
 {
@@ -21,14 +22,24 @@ class DemoUserSeeder extends Seeder
             ['Sam Student', 'student@example.com', 'student'],
         ];
 
-                foreach ($accounts as [$name, $email, $role]) {
+        foreach ($accounts as [$name, $email, $role]) {
             $user = User::where('email', $email)->first();
 
             if (! $user) {
+                // The UserFactory automatically creates a team
                 $user = User::factory()->create([
                     'name' => $name,
                     'email' => $email,
                     'role' => $role,
+                ]);
+
+                // Force the team to have a static, predictable URL
+                $team = $user->currentTeam;
+                $slug = Str::slug($email . '-team'); // e.g., test@example.com -> test-example-com-team
+                
+                $team->update([
+                    'name' => $name . "'s Team",
+                    'slug' => $slug,
                 ]);
             } else {
                 $user->forceFill([
@@ -36,19 +47,6 @@ class DemoUserSeeder extends Seeder
                     'password' => 'password',
                     'email_verified_at' => now(),
                 ])->save();
-            }
-
-
-            if (! $user->current_team_id) {
-                $team = \App\Models\Team::factory()->create([
-                    'name' => $name . "'s Team",
-                    'owner_id' => $user->id, 
-                ]);
-                
-                $user->forceFill(['current_team_id' => $team->id])->save();
-                
-
-                $user->teams()->attach($team); 
             }
         }
     }
